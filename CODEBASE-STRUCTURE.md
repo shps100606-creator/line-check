@@ -20,7 +20,9 @@
 .
 ├── index.html                 # 唯一網站 source；HTML、CSS、JavaScript 共置
 ├── CODEBASE-STRUCTURE.md     # 程式碼結構與責任邊界的 canonical 文件
-└── CLAUDE.md                 # 專案入口與 CodeMap 更新責任
+├── AGENTS.md                 # 唯一專案入口與 CodeMap 更新責任
+├── CLAUDE.md                 # @AGENTS.md 相容 import
+└── AGENOTEs/AGENOTE-INDEX.md  # 四中心工作入口
 ```
 
 ## 模組地圖
@@ -51,3 +53,10 @@
 - 更新觸發：`index.html` 的 DOM、外部連結、腳本、儲存或權限假設改變。
 - 最小檢查：檔案存在、HTML 可載入、console 無阻斷錯誤、主要互動可重現。
 - Runtime／production 未驗證項：正式網址與部署平台未在 repo 宣告；本次未做 Production 驗收。
+
+## 代理與治理入口
+
+- `AGENTS.md` 是唯一 instruction／版本狀態正本；`CLAUDE.md` 只有 `@AGENTS.md`，不擁有 state 或業務責任。
+- `AGENOTEs/AGENOTE-INDEX.md` frontmatter `centers` 是工作入口；project VP／WN 保有原狀態與驗收 gate。
+- 共用 framework：`shps100606-creator/claude-skills` @ `agenote-6.1`（`cd43e0ea577dbc364427a8966aa3b26adbf48d11`）；discovery／registry 在共用 repo，不複製能力正文。
+- 此治理邊界查核基底：`1baf3f6f9fed0f9bc55eefae25dd926d3d486828`，2026-12-09；只核對入口與文件 locator，未重驗所有應用模組或 Production。
